@@ -23,7 +23,6 @@ export default function SnippetDetail() {
     try {
       const response = await axios.get(`/api/snippets/${id}`)
       setSnippet(response.data)
-      console.log('Snippet loaded with customization:', response.data.customization)
       if (user && response.data.likedBy) {
         setLiked(response.data.likedBy.some(userId => userId === user.id))
       }

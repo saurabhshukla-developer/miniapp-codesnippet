@@ -33,8 +33,9 @@ codesnippet/
 
 ### Prerequisites
 
-- Node.js (v14 or higher)
-- MongoDB (local or MongoDB Atlas)
+- Node.js (v14 or higher) - for local development
+- MongoDB (local or MongoDB Atlas) - for local development
+- Docker and Docker Compose - for containerized deployment
 - npm or yarn
 
 ### Backend Setup
@@ -82,6 +83,56 @@ npm run dev
 ```
 
 The frontend will run on `http://localhost:3000`
+
+## Docker Deployment
+
+### Quick Start with Docker Compose
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd codesnippet
+```
+
+2. Create a `.env` file in the root directory (optional, defaults are provided):
+```env
+JWT_SECRET=your_secure_jwt_secret_key_here
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+3. Build and start all services:
+```bash
+docker-compose up -d
+```
+
+4. Access the application:
+   - Frontend: `http://localhost`
+   - Backend API: `http://localhost:5000`
+   - MongoDB: `localhost:27017`
+
+### Docker Commands
+
+- Start services: `docker-compose up -d`
+- Stop services: `docker-compose down`
+- View logs: `docker-compose logs -f`
+- Rebuild services: `docker-compose up -d --build`
+- Stop and remove volumes: `docker-compose down -v`
+
+### Individual Service Deployment
+
+#### Backend Only
+```bash
+cd backend
+docker build -t codesnippet-backend .
+docker run -p 5000:5000 --env-file .env codesnippet-backend
+```
+
+#### Frontend Only
+```bash
+cd frontend
+docker build -t codesnippet-frontend .
+docker run -p 80:80 codesnippet-frontend
+```
 
 ## API Endpoints
 

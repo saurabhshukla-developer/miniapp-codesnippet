@@ -83,7 +83,7 @@ export const useAICompletionProvider = (editor, language, enabled = true) => {
           })
           .catch(error => {
             clearTimeout(timeout)
-            console.log('AI completion error:', error)
+            // AI completion error - silently fail
             resolve({ suggestions: [] }) // Return empty on error
           })
         })
